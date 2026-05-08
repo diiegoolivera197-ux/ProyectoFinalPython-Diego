@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-9">
+        <h2 class="mb-4" style="color: var(--bordo-principal);">Crear Nueva Página</h2>
+        <form method="POST" enctype="multipart/form-data" class="bg-white p-4 shadow-sm rounded">
+            {% csrf_token %}
+            
+            {{ form.media }} {{ form.as_p }}
+            
+            <div class="mt-4">
+                <button type="submit" class="btn-bordo">Publicar Post</button>
+                <a href="{% url 'post_list' %}" class="btn btn-outline-secondary rounded-pill ms-2">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
